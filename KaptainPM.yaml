@@ -1,0 +1,25 @@
+apiVersion: kaptain.org/1.39
+kind: docker-build-dockerfile
+metadata:
+  description: "The Kaptain dashboard as a Backstage plugin."
+
+spec:
+  layers:
+    - layerset-node-pnpm-build:[1.1]
+  global:
+    release:
+      versioning:
+        maxParts: '2'
+  main:
+    hooks:
+      postDockerTests: .github/bin/test-docker-image.bash
+
+user-data:
+  node-pnpm-build:
+    # The dashboard's components, which are published as an image and not
+    # to a registry. They end up inside the plugin.
+    packagesFromImages:
+      - image: ghcr.io/kube-kaptain/dashboard/dashboard-kaptain-ui-components:1.1@sha256:737de7ce965d59b159f2a2b49f35ed7fcd7298f97793d57daa34be699d8f5b3d
+        file: /dashboard-kaptain-ui-components.tgz
+    # The image holds the packed plugin and nothing else.
+    pack: true
