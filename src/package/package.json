@@ -1,0 +1,46 @@
+{
+  "name": "dashboard-kaptain-ui-backstage",
+  "version": "0.0.0",
+  "description": "The Kaptain dashboard as a Backstage plugin.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "backstage": {
+    "role": "frontend-plugin",
+    "pluginId": "dashboard-kaptain"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "node build.mjs && tsc -p tsconfig.types.json"
+  },
+  "peerDependencies": {
+    "@backstage/core-plugin-api": "^1.13.0",
+    "@backstage/frontend-plugin-api": "^1.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "devDependencies": {
+    "@backstage/core-plugin-api": "^1.13.0",
+    "@backstage/frontend-plugin-api": "^1.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "esbuild": "^0.28.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.2",
+    "typescript": "^7.0.2"
+  }
+}
